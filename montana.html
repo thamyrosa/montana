@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Auto Center Montana - Mecânica Em Geral & Troca de Óleo</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --yellow: #FFD700;
+            --yellow-hover: #E6C200;
+            --black: #121212;
+            --dark-gray: #1E1E1E;
+            --card-bg: #282828;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --text-muted: #AAAAAA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* HEADER & NAVBAR */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 3px solid var(--yellow);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: var(--yellow);
+            color: var(--black);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text .title {
+            color: var(--white);
+            font-size: 22px;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .logo-text .subtitle {
+            color: var(--yellow);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: var(--yellow);
+        }
+
+        .header-cta {
+            background-color: var(--yellow);
+            color: var(--black);
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .header-cta:hover {
+            background-color: var(--yellow-hover);
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            height: 85vh;
+            min-height: 550px;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), 
+                        url('https://images.unsplash.com/photo-1486006920555-c77dce18193b?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--yellow);
+            color: var(--black);
+            padding: 6px 16px;
+            font-weight: 800;
+            font-size: 14px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--white);
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--yellow);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #DDD;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--yellow);
+            color: var(--black);
+            padding: 14px 28px;
+            border-radius: 5px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            border: 2px solid var(--yellow);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--yellow);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--black);
+        }
+
+        /* INFO BAR */
+        .info-bar {
+            background-color: var(--dark-gray);
+            border-bottom: 1px solid #333;
+            padding: 25px 0;
+        }
+
+        .info-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--yellow);
+        }
+
+        .info-card i {
+            font-size: 30px;
+            color: var(--yellow);
+        }
+
+        .info-card h4 {
+            font-size: 15px;
+            color: var(--yellow);
+            margin-bottom: 4px;
+        }
+
+        .info-card p {
+            font-size: 14px;
+            color: var(--white);
+            margin: 0;
+        }
+
+        /* SERVICES SECTION */
+        .services {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            color: var(--white);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--yellow);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #333;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.15);
+            border-color: var(--yellow);
+        }
+
+        .service-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-badge {
+            background-color: rgba(255, 215, 0, 0.15);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .service-content h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .service-content p {
+            color: #BBB;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .service-list li {
+            font-size: 13px;
+            color: #DDD;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .service-list li i {
+            color: var(--yellow);
+            font-size: 12px;
+        }
+
+        /* HIGHLIGHT TROCA DE OLEO */
+        .highlight-banner {
+            background: linear-gradient(90deg, #1A1A1A 0%, #2C2C2C 100%);
+            border-top: 2px solid var(--yellow);
+            border-bottom: 2px solid var(--yellow);
+            padding: 60px 20px;
+            margin: 40px 0;
+        }
+
+        .highlight-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .highlight-text h2 {
+            font-size: 32px;
+            color: var(--yellow);
+            margin-bottom: 15px;
+        }
+
+        .highlight-text p {
+            color: #DDD;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .highlight-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .feature-item i {
+            color: var(--yellow);
+            font-size: 18px;
+        }
+
+        .highlight-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            border: 2px solid var(--yellow);
+        }
+
+        /* CONTACT & LOCATION */
+        .contact-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info-box {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        .contact-info-box h3 {
+            font-size: 24px;
+            color: var(--white);
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--yellow);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-detail i {
+            background-color: var(--yellow);
+            color: var(--black);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-detail h5 {
+            font-size: 16px;
+            color: var(--yellow);
+            margin-bottom: 2px;
+        }
+
+        .contact-detail p {
+            color: #DDD;
+            font-size: 15px;
+        }
+
+        .map-box {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #333;
+            height: 100%;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            background: url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1000&auto=format&fit=crop') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-overlay {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--yellow);
+            max-width: 80%;
+        }
+
+        .map-overlay i {
+            font-size: 40px;
+            color: var(--yellow);
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #0A0A0A;
+            border-top: 3px solid var(--yellow);
+            padding: 40px 20px 20px 20px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #222;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo span {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            background-color: var(--card-bg);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--yellow);
+            color: var(--black);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* WHATSAPP FLOAT BUTTON */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 32px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .highlight-container, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-wrench"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="title">HTML</span>
+                    <span class="subtitle">AUTO CENTER MONTANA</span>
+                </div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#oleo">Troca de Óleo</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+
+            <a href="https://wa.me/5541997265921" target="_blank" class="header-cta">
+                <i class="fa-brands fa-whatsapp"></i> Agendar WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <span class="hero-badge"><i class="fa-solid fa-car-wrench"></i> AUTO CENTER MONTANA</span>
+            <h1>MECÂNICA EM GERAL <br>E <span>TROCA DE ÓLEO</span></h1>
+            <p>Sua oficina de confiança para manutenção preventiva e corretiva. Diagnóstico preciso, peças de alta qualidade e atendimento rápido.</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/5541997265921" target="_blank" class="btn-primary">
+                    <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+                </a>
+                <a href="#servicos" class="btn-secondary">
+                    Ver Serviços
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFO BAR -->
+    <section class="info-bar">
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <h4>Endereço</h4>
+                    <p>Avenida São Gabriel, nº 1410</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                    <h4>Segunda a Sexta</h4>
+                    <p>08:00h às 18:00h</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-calendar-day"></i>
+                <div>
+                    <h4>Sábado</h4>
+                    <p>08:00h às 19:00h</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <h4>Contato / WhatsApp</h4>
+                    <p>+55 (41) 99726-5921</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="servicos">
+        <div class="section-header">
+            <h2>Nossos Serviços</h2>
+            <p>Especialistas em soluções automotivas completas para o seu veículo</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- SERVIÇO 1: TROCA DE ÓLEO -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1486006920555-c77dce18193b?q=80&w=800&auto=format&fit=crop" alt="Troca de Óleo" class="service-img">
+                <div class="service-content">
+                    <span class="service-badge">Destaque</span>
+                    <h3>Troca de Óleo & Filtros</h3>
+                    <p>Utilizamos óleos lubrificantes de alta performance e filtros originais para prolongar a vida útil do motor.</p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i> Troca do óleo do motor</li>
+                        <li><i class="fa-solid fa-check"></i> Substituição dos filtros (óleo, ar e combustível)</li>
+                        <li><i class="fa-solid fa-check"></i> Verificação de níveis de fluídos</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SERVIÇO 2: MECÂNICA EM GERAL -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=800&auto=format&fit=crop" alt="Mecânica em Geral" class="service-img">
+                <div class="service-content">
+                    <span class="service-badge">Completo</span>
+                    <h3>Mecânica em Geral</h3>
+                    <p>Manutenção preventiva e corretiva completa para manter a segurança e a eficiência do seu automóvel.</p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i> Sistema de freios e suspensão</li>
+                        <li><i class="fa-solid fa-check"></i> Correia dentada e alinhamento</li>
+                        <li><i class="fa-solid fa-check"></i> Injeção eletrônica e motor</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SERVIÇO 3: DIAGNÓSTICO -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?q=80&w=800&auto=format&fit=crop" alt="Revisão Automotiva" class="service-img">
+                <div class="service-content">
+                    <span class="service-badge">Tecnologia</span>
+                    <h3>Diagnóstico Eletrônico</h3>
+                    <p>Análise computadorizada avançada para identificar rápida e precisamente qualquer anomalia no sistema.</p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i> Scanner automotivo atualizado</li>
+                        <li><i class="fa-solid fa-check"></i> Análise de sistemas elétricos</li>
+                        <li><i class="fa-solid fa-check"></i> Revisão para viagens e inspeção</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HIGHLIGHT TROCA DE OLEO -->
+    <section class="highlight-banner" id="oleo">
+        <div class="highlight-container">
+            <div class="highlight-text">
+                <h2>ESPECIALISTAS EM TROCA DE ÓLEO</h2>
+                <p>Manter o óleo do motor em dia evita desgaste precoce, superaquecimento e aumenta a economia de combustível do seu carro. Na <strong>HTML Auto Center Montana</strong>, realizamos a troca com agilidade e total transparência.</p>
+                
+                <div class="highlight-features">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-shield-halved"></i> Lubrificantes Certificados
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-bolt"></i> Atendimento Rápido
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-gauge-high"></i> Proteção do Motor
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-hand-holding-dollar"></i> Preço Justo
+                    </div>
+                </div>
+
+                <a href="https://wa.me/5541997265921" target="_blank" class="btn-primary">
+                    <i class="fa-brands fa-whatsapp"></i> Solicite um Orçamento
+                </a>
+            </div>
+
+            <div class="highlight-img">
+                <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=800&auto=format&fit=crop" alt="Troca de Óleo em Detalhes">
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & LOCATION -->
+    <section class="contact-section" id="contato">
+        <div class="section-header">
+            <h2>Onde Estamos & Horários</h2>
+            <p>Venha nos visitar ou entre em contato direto pelo WhatsApp</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info-box">
+                <h3>HTML - Auto Center Montana</h3>
+                
+                <div class="contact-detail">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h5>Endereço</h5>
+                        <p>Avenida São Gabriel, nº 1410</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h5>Horário de Atendimento</h5>
+                        <p><strong>Segunda a Sexta:</strong> 08:00h às 18:00h</p>
+                        <p><strong>Sábado:</strong> 08:00h às 19:00h</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h5>Telefone / Celular</h5>
+                        <p><strong>+55 (41) 99726-5921</strong></p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <i class="fa-solid fa-gears"></i>
+                    <div>
+                        <h5>Especialidades</h5>
+                        <p>Mecânica em Geral e Troca de Óleo Especializada.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-box">
+                <div class="map-placeholder">
+                    <div class="map-overlay">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <h3>Avenida São Gabriel, nº 1410</h3>
+                        <p style="margin-top: 10px; color: #BBB;">Aguardamos sua visita para uma avaliação completa do seu veículo!</p>
+                        <a href="https://maps.google.com" target="_blank" class="btn-primary" style="margin-top: 15px; padding: 10px 20px; font-size: 14px;">
+                            <i class="fa-solid fa-route"></i> Como Chegar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <div class="logo-icon" style="width: 35px; height: 35px; font-size: 18px;">
+                    <i class="fa-solid fa-wrench"></i>
+                </div>
+                <span>HTML <span style="color: var(--yellow);">AUTO CENTER MONTANA</span></span>
+            </div>
+
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://wa.me/5541997265921" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 HTML Auto Center Montana - Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOAT BUTTON -->
+    <a href="https://wa.me/5541997265921" target="_blank" class="whatsapp-float" title="Fale conosco no WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
